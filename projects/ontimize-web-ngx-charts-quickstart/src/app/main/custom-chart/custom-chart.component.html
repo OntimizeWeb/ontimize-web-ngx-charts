@@ -34,7 +34,7 @@
                 </mat-form-field>
                 <o-button  (onClick)="openDataInputDialog()" label="CHART.OPEN_DATA_INPUT"></o-button>
                 <!-- <span class="section-title">{{ 'CHART.DATA' | oTranslate}}</span>
-                <div fxLayout="column" class="container-title" fxLayoutGap="10px">
+                <div class="container-title o-flex-column" style="gap: 10px">
                   <mat-form-field appearance="fill">
                     <textarea #data matInput [(ngModel)]="JsonData" placeholder="{{ 'CHART.DATA' | oTranslate}}" rows="10"
                       (ngModelChange)="selectData(data.value)" (blur)="checkData(data.value)"></textarea>

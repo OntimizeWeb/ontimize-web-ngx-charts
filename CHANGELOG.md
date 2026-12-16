@@ -1,7 +1,15 @@
-## 18.0.0-next.1 (2026-09-15)
+## 18.0.0-next.2
+
+### BREAKING CHANGES
+* Requires `ontimize-web-ngx` version `18.0.0-next.21` or higher.
 
 ### Bug Fixes
 * **o-chart**:
+  * Date axis ticks are now formatted with the active date adapter (`O_DATE_ADAPTER`, Luxon by default) instead of always using moment.js, so they match the `format` of the table date column they come from. `getDateTickFormatter` expects the tokens of that adapter.
+
+## 18.0.0-next.1 (2026-09-15)
+
+### Bug Fixes
   * Chart now correctly fills its container (`:host` sizing + `o-flex-fill` wrapper) instead of collapsing to the browser's default dimensions.
 * **Chart on-demand**:
   * Fixed `OChartOnDemandService` not being provided through the `O_CHART_ON_DEMAND_SERVICE` token (removed the duplicate/legacy provider registration and the deep import of `OTableBase`, now imported from the public `ontimize-web-ngx` API).

@@ -10,7 +10,7 @@ const BASIC_USAGE_HTML_DATA = `
 
 const INSIDE_FORM_HTML_DATA = `
  <o-form #oForm entity="EAccounts" keys="ACCOUNTID" show-header="yes" header-mode="none" label-header="Account detail"
-      header-actions="R" fxLayout="column" class="mat-elevation-z4" query-on-init="no">
+      header-actions="R" class="mat-elevation-z4 o-flex-column" query-on-init="no">
       <o-row elevation="0" layout-align="space-between center">
         <o-integer-input attr="ACCOUNTID" enabled="no" layout-padding></o-integer-input>
         <o-row elevation="2">
