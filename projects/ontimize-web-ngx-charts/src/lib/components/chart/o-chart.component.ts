@@ -1,10 +1,12 @@
-import { ChangeDetectorRef, Component, ContentChild, ElementRef, EventEmitter, forwardRef, Inject, Injector, OnInit, Optional, Output, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectorRef, Component, ContentChild, ElementRef, EventEmitter, forwardRef, inject, Inject, Injector, OnInit, Optional, Output, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   AreaChartStackedComponent,
   BarHorizontalComponent,
   BarVerticalComponent,
   BarVerticalStackedComponent,
   LineChartComponent,
+  NgxChartsModule,
   PieChartComponent
 } from '@swimlane/ngx-charts';
 import {
@@ -13,8 +15,11 @@ import {
   ComponentStateServiceProvider,
   CurrencyUtil,
   DefaultComponentStateService,
+  LuxonService,
+  MomentService,
   NumberInputConverter,
   O_COMPONENT_STATE_SERVICE,
+  O_DATE_ADAPTER,
   OColumn,
   OFormComponent,
   OntimizeServiceProvider,
@@ -35,7 +40,6 @@ import { ChartConfigurationUtils } from './../../models/chart-configuration-util
 import { OChartDataAdapterFactory } from './o-chart-data-adapter.factory';
 import { OChartFactory } from './o-chart.factory';
 import { CurrencyType } from '../../types/currency.type';
-import moment from 'moment';
 
 
 export const CHART_TYPES = [
@@ -161,10 +165,12 @@ export const DEFAULT_INPUTS_O_CHART: any = [
 ];
 
 @Component({
+  standalone: true,
   selector: 'o-chart',
   templateUrl: './o-chart.component.html',
   styleUrls: ['./o-chart.component.scss'],
   inputs: DEFAULT_INPUTS_O_CHART,
+  imports: [NgClass, NgTemplateOutlet, NgxChartsModule],
   providers: [
     OntimizeServiceProvider,
     ComponentStateServiceProvider,
@@ -258,6 +264,9 @@ export class OChartComponent extends OServiceBaseComponent implements OnInit {
   cd: ChangeDetectorRef;
   chartData: any[] = [];
   isDarkMode: boolean;
+  /** Formats dates with the token syntax of the active date adapter (Luxon by default) */
+  private readonly dateService: LuxonService | MomentService = inject(O_DATE_ADAPTER, { optional: true }) === 'moment' ? inject(MomentService) : inject(LuxonService);
+
   constructor(
     @Optional() @Inject(forwardRef(() => OFormComponent)) protected form: OFormComponent,
     protected elRef: ElementRef,
@@ -322,7 +331,14 @@ export class OChartComponent extends OServiceBaseComponent implements OnInit {
     this.cd.detectChanges();
   }
   getDateTickFormatter(dateFormat: string) {
-    return d => (d !== undefined) ? moment(d).locale(this._translateService.getCurrentLang()).format(dateFormat) : '';
+    return d => {
+      if (!Util.isDefined(d)) {
+        return '';
+      }
+      // LuxonService.parseDate does not accept Date values in ontimize-web-ngx 18.0.0-next.21
+      const value = d instanceof Date ? d.getTime() : d;
+      return this.dateService.parseDate(value, dateFormat, this._translateService.getCurrentLang());
+    };
   }
   isDateType(type: string): boolean {
     return (
