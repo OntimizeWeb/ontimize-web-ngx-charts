@@ -1,11 +1,36 @@
-## 18.0.0-next.2
+## 18.0.0 (2026-12-23)
+> [!NOTE]
+> First stable release for **Angular 18**. This entry summarizes the changes since version `15.3.0`; the detail of each pre-release is kept below, from `18.0.0-next.0` to `18.0.0-next.1`.
 
-### BREAKING CHANGES
-* Requires `ontimize-web-ngx` version `18.0.0-next.21` or higher.
+> [!IMPORTANT]
+> This version requires `ontimize-web-ngx` `18.0.0` or higher and contains breaking changes. Read the migration guide of the framework before updating from version 15:
+> 👉 [MIGRATION_GUIDE.md](https://github.com/OntimizeWeb/ontimize-web-ngx/blob/18.x.x/MIGRATION_GUIDE.md)
+
+### Features
+* **Angular 18**: Migration to Angular 18.2, Angular Material 18.2 and TypeScript 5.5 ([#358](https://github.com/OntimizeWeb/ontimize-web-ngx-charts/pull/358), [#359](https://github.com/OntimizeWeb/ontimize-web-ngx-charts/pull/359), [#360](https://github.com/OntimizeWeb/ontimize-web-ngx-charts/pull/360))
+* **standalone**: `OChartComponent` and `OChartOnDemandComponent` are now standalone components. `OChartModule` is still the entry point of the library: it registers the chart services (`OCHART_PROVIDERS`) and loads the translations.
+* **dates**: The date axis ticks of `o-chart` are formatted with the date engine of the application (`O_DATE_ADAPTER`): Luxon by default, or moment.js with `provideODateAdapter('moment')`. This way they use the same `format` as the table date column they come from.
+* **layout**: The templates no longer use `@angular/flex-layout`. They use the `o-flex-*` and `o-layout-align-*` CSS classes of `ontimize-web-ngx`.
+* **Quickstart**: The quickstart application is now part of this repository (`projects/ontimize-web-ngx-charts-quickstart`), migrated to Angular 18 and the `oxygen` theme.
 
 ### Bug Fixes
-* **o-chart**:
-  * Date axis ticks are now formatted with the active date adapter (`O_DATE_ADAPTER`, Luxon by default) instead of always using moment.js, so they match the `format` of the table date column they come from. `getDateTickFormatter` expects the tokens of that adapter.
+* Fixes for applications already using `18.0.0-next.0`:
+  * **o-chart**: The chart fills its container again instead of collapsing to the default size of the browser.
+  * **Chart on-demand**:
+    * `OChartOnDemandService` is provided through the `O_CHART_ON_DEMAND_SERVICE` token again when `OChartModule` is imported.
+    * The chart is no longer stuck at the default size of ngx-charts (600x400) after loading data.
+
+### Breaking Changes
+* **dependencies**:
+  * Angular 18.2, Node.js 20 or higher and `ontimize-web-ngx` 18.0.0 or higher are required.
+  * `@swimlane/ngx-charts` has been updated from 20.5 to 21.1. If your application uses it directly, update it to the same version.
+* **dates**: The format of the date axis ticks (`getDateTickFormatter`) must use Luxon tokens (for example, `dd/MM/yyyy` instead of `DD/MM/YYYY`), unless `provideODateAdapter('moment')` is used.
+* **OCHART_MODULES**: Removed. Import `OChartModule` or the standalone components instead.
+
+### Deprecations
+* **modules**: `OChartComponentModule` and `OChartOnDemandComponentModule` are deprecated. Import `OChartModule` or the standalone components instead.
+
+---
 
 ## 18.0.0-next.1 (2026-09-15)
 
