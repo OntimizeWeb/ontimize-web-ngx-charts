@@ -1,6 +1,6 @@
 <h1 align="center">
   <div style="display:inline-block;vertical-align: middle;">
-    <a name="logo" href="https://ontimizeweb.github.io/docs/v15/charts/">
+    <a name="logo" href="https://ontimizeweb.github.io/docs/v18/addons/charts/">
       Ontimize Web Charts
     </a>
   </div>
@@ -19,11 +19,11 @@ The Ontimize Web Charts is an implementation of @swimlane/ngx-charts library for
 
 ### 📖 Documentation
 
-Check out our [documentation site](https://ontimizeweb.github.io/docs/v15/charts/overview/) to learn how to install and use it into an OntimizeWeb application.
+Check out our [documentation site](https://ontimizeweb.github.io/docs/v18/charts/overview/) to learn how to install and use it into an OntimizeWeb application.
 
 ## :rocket: Demo
 
-Check out our demo application in the following [link](https://try.imatia.com/ontimizeweb/v15/charts/).
+Check out our demo application in the following [link](https://try.imatia.com/ontimizeweb/v18/charts/).
 
 ## 💡 Ideas
 
@@ -32,7 +32,7 @@ We would love any feedback you have or to know when you encounter issues, by fil
 
 ## :gear: Development
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.9.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.
 
 ### Installation
 
